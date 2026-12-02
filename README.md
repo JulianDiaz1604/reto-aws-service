@@ -58,3 +58,27 @@ java -jar build/libs/reto-aws-service-0.0.1-SNAPSHOT.jar
 ```
 
 The microservice connects with a dedicated DB user and schema (`person_service`). Hibernate (`ddl-auto=update`) creates the `person` table in that schema on startup.
+
+## Deployment (AWS)
+
+The API runs on AWS as: **API Gateway → ALB → ECS Fargate → RDS PostgreSQL**.
+
+- Container image in **ECR**, service on **ECS Fargate** behind an **Application Load Balancer** (health check `/v3/api-docs`).
+- **API Gateway** (HTTP API) exposes the two endpoints and proxies to the ALB.
+
+## Authentication (Cognito)
+
+The deployed endpoints are protected by a **Cognito** JWT authorizer on API Gateway. Requests without a valid token get **401**.
+
+- Send the Cognito **ID token** in the `Authorization: Bearer <id_token>` header.
+- Get an ID token (test user):
+
+```bash
+aws cognito-idp initiate-auth \
+  --auth-flow USER_PASSWORD_AUTH \
+  --client-id <app_client_id> \
+  --auth-parameters USERNAME=<user>,PASSWORD=<password> \
+  --query 'AuthenticationResult.IdToken' --output text
+```
+
+The authorizer validates the token issuer (`https://cognito-idp.<region>.amazonaws.com/<user_pool_id>`) and audience (the app client ID). Use the **ID token** (not the access token): the HTTP API JWT authorizer checks the `aud` claim, which only the ID token carries.
