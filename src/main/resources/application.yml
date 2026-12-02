@@ -2,21 +2,12 @@ server:
   port: 8090
 
 spring:
-  datasource:
-    url: jdbc:h2:mem:retoawsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ""
-
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
   jpa:
     hibernate:
       ddl-auto: update
-    database-platform: org.hibernate.dialect.H2Dialect
-
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+    open-in-view: false
 
 appdescription: "Reto AWS Service - Person API"
 appversion: "1.0.0"
