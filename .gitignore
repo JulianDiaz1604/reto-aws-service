@@ -114,3 +114,7 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# IntelliJ IDEA project files
+.idea/
+*.iml
