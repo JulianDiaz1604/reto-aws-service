@@ -29,10 +29,11 @@ class PersonMapperTest {
 
     @Test
     void toResponseMapsEveryField() {
-        Person person = new Person(123L, "Julian Diaz", "julian@pragma.com.co");
+        Person person = new Person("11111111-1111-1111-1111-111111111111", 123L, "Julian Diaz", "julian@pragma.com.co");
 
         PersonResponse response = personResponseMapper.toResponse(person);
 
+        assertEquals("11111111-1111-1111-1111-111111111111", response.getUuid());
         assertEquals(123L, response.getIdentificationNumber());
         assertEquals("Julian Diaz", response.getName());
         assertEquals("julian@pragma.com.co", response.getEmail());

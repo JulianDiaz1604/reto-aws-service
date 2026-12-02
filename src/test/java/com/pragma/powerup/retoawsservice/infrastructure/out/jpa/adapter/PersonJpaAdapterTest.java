@@ -34,7 +34,7 @@ class PersonJpaAdapterTest {
     @Test
     void savePersonPersistsWhenIdentificationNumberDoesNotExist() {
         Person person = new Person(123L, "Julian Diaz", "julian@pragma.com.co");
-        PersonEntity entity = new PersonEntity(123L, "Julian Diaz", "julian@pragma.com.co");
+        PersonEntity entity = new PersonEntity("11111111-1111-1111-1111-111111111111", 123L, "Julian Diaz", "julian@pragma.com.co");
         when(personRepository.findByIdentificationNumber(123L)).thenReturn(Optional.empty());
         when(personEntityMapper.toEntity(person)).thenReturn(entity);
 
@@ -47,7 +47,7 @@ class PersonJpaAdapterTest {
     void savePersonThrowsWhenIdentificationNumberAlreadyExists() {
         Person person = new Person(123L, "Julian Diaz", "julian@pragma.com.co");
         when(personRepository.findByIdentificationNumber(123L))
-                .thenReturn(Optional.of(new PersonEntity(123L, "Julian Diaz", "julian@pragma.com.co")));
+                .thenReturn(Optional.of(new PersonEntity("11111111-1111-1111-1111-111111111111", 123L, "Julian Diaz", "julian@pragma.com.co")));
 
         assertThrows(PersonAlreadyExistsException.class, () -> personJpaAdapter.savePerson(person));
         verify(personRepository, never()).save(org.mockito.ArgumentMatchers.any());
@@ -55,7 +55,7 @@ class PersonJpaAdapterTest {
 
     @Test
     void getPersonReturnsMappedPersonWhenFound() {
-        PersonEntity entity = new PersonEntity(123L, "Julian Diaz", "julian@pragma.com.co");
+        PersonEntity entity = new PersonEntity("11111111-1111-1111-1111-111111111111", 123L, "Julian Diaz", "julian@pragma.com.co");
         Person person = new Person(123L, "Julian Diaz", "julian@pragma.com.co");
         when(personRepository.findByIdentificationNumber(123L)).thenReturn(Optional.of(entity));
         when(personEntityMapper.toPerson(entity)).thenReturn(person);

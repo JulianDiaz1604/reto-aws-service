@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -30,9 +31,23 @@ class PersonUseCaseTest {
 
         ArgumentCaptor<Person> captor = ArgumentCaptor.forClass(Person.class);
         verify(personPersistencePort).savePerson(captor.capture());
+        assertNotNull(captor.getValue().getUuid());
         assertEquals(123L, captor.getValue().getIdentificationNumber());
         assertEquals("Julian Diaz", captor.getValue().getName());
         assertEquals("julian@pragma.com.co", captor.getValue().getEmail());
+    }
+
+    @Test
+    void savePersonGeneratesAUniqueUuidForEachPerson() {
+        Person first = new Person(123L, "Julian Diaz", "julian@pragma.com.co");
+        Person second = new Person(456L, "Ana Perez", "ana@pragma.com.co");
+
+        personUseCase.savePerson(first);
+        personUseCase.savePerson(second);
+
+        assertNotNull(first.getUuid());
+        assertNotNull(second.getUuid());
+        org.junit.jupiter.api.Assertions.assertNotEquals(first.getUuid(), second.getUuid());
     }
 
     @Test
