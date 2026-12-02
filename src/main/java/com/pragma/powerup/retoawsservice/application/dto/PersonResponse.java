@@ -7,6 +7,7 @@ import lombok.Setter;
 @Setter
 public class PersonResponse {
 
+    private String uuid;
     private Long identificationNumber;
     private String name;
     private String email;

@@ -2,6 +2,7 @@ package com.pragma.powerup.retoawsservice.domain.model;
 
 public class Person {
 
+    private String uuid;
     private Long identificationNumber;
     private String name;
     private String email;
@@ -13,6 +14,21 @@ public class Person {
         this.identificationNumber = identificationNumber;
         this.name = name;
         this.email = email;
+    }
+
+    public Person(String uuid, Long identificationNumber, String name, String email) {
+        this.uuid = uuid;
+        this.identificationNumber = identificationNumber;
+        this.name = name;
+        this.email = email;
+    }
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
     }
 
     public Long getIdentificationNumber() {

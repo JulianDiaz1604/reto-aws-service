@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
-public interface IPersonRepository extends JpaRepository<PersonEntity, Long> {
+public interface IPersonRepository extends JpaRepository<PersonEntity, String> {
 
     Optional<PersonEntity> findByIdentificationNumber(Long identificationNumber);
 }

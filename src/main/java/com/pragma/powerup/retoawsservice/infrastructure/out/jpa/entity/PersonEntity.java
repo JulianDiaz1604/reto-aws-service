@@ -19,6 +19,9 @@ import javax.persistence.Table;
 public class PersonEntity {
 
     @Id
+    private String uuid;
+
+    @Column(nullable = false, unique = true)
     private Long identificationNumber;
 
     @Column(nullable = false)
